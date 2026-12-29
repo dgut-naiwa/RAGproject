@@ -1,6 +1,6 @@
-# 宸甄 PrivRAG 接口 JSON 契约文档
+# 企业私有文档库检索问答系统 接口 JSON 契约文档
 
-> 版本：v2.1 ｜ 更新日期：2026-10-30
+> 版本：v2.1 ｜ 更新日期：2026-12-24
 > 作用：**前端与后端真实接口之间的对接依据**。前端 `src/api/` 与后端 `app/routers/` 严格按本契约的字段、类型、嵌套结构实现；两侧任何一方改动字段，必须同步更新本文档。
 > v2.1 变更（账号管理重构）：删除注册/验证码/昵称头像接口；登录改为账号+密码并返回角色、等级与权限；新增账号管理模块（`/api/admin/users`）；文档写操作与 RAG 参数写操作按权限收紧。
 > v2.0 变更：RAG 检索链路升级（P0→P4）完成后的接口同步——`citations` 增加章节路径/页码、`/api/settings/rag-config` 扩展为全参数读写与热更新、移除未实现的流式问答章节。
@@ -115,8 +115,8 @@
   "level": 1,
   "status": "active",
   "mustChangePassword": true,
-  "createdAt": "2026-10-30 10:00:00",
-  "lastLoginAt": "2026-10-30 11:20:00"
+  "createdAt": "2026-12-24 10:00:00",
+  "lastLoginAt": "2026-12-24 11:20:00"
 }
 ```
 
@@ -173,8 +173,8 @@
     "level": null,
     "status": "active",
     "mustChangePassword": false,
-    "createdAt": "2026-10-30 09:00:00",
-    "lastLoginAt": "2026-10-30 11:20:00",
+    "createdAt": "2026-12-24 09:00:00",
+    "lastLoginAt": "2026-12-24 11:20:00",
     "permissions": {
       "chat": true,
       "statistics": true,
@@ -447,7 +447,7 @@
   "fallback_reason": null,
   "answer_source": "react",
   "total_ms": 18698,
-  "started_at": "2026-10-28T16:21:51.123",
+  "started_at": "2026-12-24T16:21:51.123",
   "spans": [
     {"name": "路由判定", "start_ms": 0, "duration_ms": 6, "meta": {"route": "rag_direct", "score": 0}},
     {"name": "检索", "start_ms": 7, "duration_ms": 688, "meta": {"cache_hit": false, "docs": 5}},
@@ -884,8 +884,8 @@
       "level": null,
       "status": "active",
       "mustChangePassword": false,
-      "createdAt": "2026-10-30 09:00:00",
-      "lastLoginAt": "2026-10-30 11:20:00",
+      "createdAt": "2026-12-24 09:00:00",
+      "lastLoginAt": "2026-12-24 11:20:00",
       "createdBy": null,
       "createdByName": ""
     },
@@ -896,7 +896,7 @@
       "level": 1,
       "status": "active",
       "mustChangePassword": true,
-      "createdAt": "2026-10-30 10:00:00",
+      "createdAt": "2026-12-24 10:00:00",
       "lastLoginAt": "",
       "createdBy": 1,
       "createdByName": "admin"
@@ -999,9 +999,9 @@
 ```json
 {
   "list": [
-    {"id": "2026-10-26/20261026_183124_P4/20261026_183124_P4",
+    {"id": "2026-12-24/20261224_151124_P4/20261224_151124_P4",
      "tag": "P4", "preset": "hybrid", "mode": "retrieval",
-     "finished_at": "2026-10-26T18:31:24", "num_questions": 260,
+     "finished_at": "2026-12-24T15:11:24", "num_questions": 260,
      "hitRateDoc": 0.8115, "hitRatePassage": 0.7846, "recallContent": 0.7881,
      "mrrDoc": 0.9, "faithfulness": null, "relevancy": null, "datasetMd5": "..."}
   ],

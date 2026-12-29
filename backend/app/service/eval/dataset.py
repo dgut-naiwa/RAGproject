@@ -8,7 +8,7 @@
 - 跨样例文件轮转采样至 --num 条，保证各文件覆盖均衡
 - 产出 datasets/eval_dataset.json（v2 为 eval_dataset_v2.json），**人工校验后定稿**（执行文档 4.2/4.6）
 
-与执行文档 4.2 schema 的差异（2026-10-18 决议）：评测集存 source_file
+与执行文档 4.2 schema 的差异（2026-12-23 决议）：评测集存 source_file
 （样例文件名）而非写死 document_id；document_id 由 runner 运行时按
 file_name 反查 document 表填充，向量库重建后评测集无需修改。
 '''

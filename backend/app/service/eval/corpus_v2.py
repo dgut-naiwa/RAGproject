@@ -28,7 +28,7 @@ from app.utils.logger_handler import logger
 SAMPLES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "datasets", "samples")
 
 SEED = 42
-COMPANY = "宸甄科技"
+COMPANY = "示例科技"
 
 # 6 个虚构实体：city 用作 xlsx Sheet 名等短锚点；subsidiary=独立法人；plant=产线倒班
 ENTITIES = [

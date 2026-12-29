@@ -38,12 +38,13 @@ backend/eval_reports/              # 新评测运行输出（运行后生成）
 docs/rag_eval_reports/             # 历史实验归档：按日期分组，每份报告一个文件夹
 ├── RAG评测实验总结报告.md
 ├── RAG评测实验时间线.md
-├── 2026-10-19/
-│   ├── 20261019_010016_P0-baseline/   # 内含同名 json + md
-│   └── 20261019_015104_P0-baseline/
-├── 2026-10-23/
-│   ├── 20261023_194144_P2-hybrid-rerank/
-│   └── 20261023_200645_compare/       # 对比报告
+├── 2026-12-23/
+│   ├── 20261223_090516_P0-baseline/   # 内含同名 json + md
+│   ├── 20261223_094104_P0-baseline/
+│   ├── 20261223_151144_P2-hybrid-rerank/
+│   └── 20261223_153645_compare/       # 对比报告
+├── 2026-12-24/
+│   └── ...
 └── ...
 ```
 
@@ -178,9 +179,9 @@ uv run python -X utf8 -m app.service.eval.report compare P0-baseline P1 P2-hybri
 4. CSV 中筛 `correctness=0` / `task_completion=false`，对照 `answer` 与标准答案；
 5. 需要逐轮排查时，用 `session_id`（`eval_{tag}_{group}_{qid}`）查 `backend/app/logs/traces/*.jsonl`（`LOG_TRACE_LEVEL=full` 含每轮 thought/action/observation）。
 
-### 6.3 A/B 实测结论（2026-10-28，10 简单 + 10 复杂）
+### 6.3 A/B 实测结论（2026-12-24，10 简单 + 10 复杂）
 
-报告：`docs/rag_eval_reports/2026-10-28/20261028_165307_AB-10x10/` 与 `docs/rag_eval_reports/2026-10-28/20261028_165307_AB-compare/`。
+报告：`docs/rag_eval_reports/2026-12-24/20261224_164307_AB-10x10/` 与 `docs/rag_eval_reports/2026-12-24/20261224_164307_AB-compare/`。
 
 | 指标 | A-简单 | B-简单 | A-复杂 | B-复杂 |
 |---|---|---|---|---|
@@ -197,7 +198,7 @@ uv run python -X utf8 -m app.service.eval.report compare P0-baseline P1 P2-hybri
 | 现象 | 原因 | 处置 |
 |---|---|---|
 | `ConnectionRefusedError 127.0.0.1:3306` | 未设宿主机映射端口 | `$env:MYSQL_PORT='16666'` |
-| `Table 'privrag_dev.document' doesn't exist` | 空库未建表 | 启动一次后端触发 `init_db()` |
+| `Table 'docqa_dev.document' doesn't exist` | 空库未建表 | 启动一次后端触发 `init_db()` |
 | uvicorn 绑定 18000 报 `WinError 10013` | Windows 端口保留段 | 管理员 `net stop winnat` → 启动服务 → `net start winnat` |
 | 模型调用超时且日志 `模型名 @ None` | 缺 `OPENAI_BASE_URL` | 确认 `docker/env/.env.dev` 配置；模型变量会自动加载 |
 | 评测中途 `code: Arrearage` | DashScope 欠费 | 充值后直接重跑（幂等） |

@@ -3,7 +3,7 @@
     "qid": "q001",
     "question": "咱们公司的信息资产按敏感程度一共划分成了几个级别？",
     "ground_truth_answer": "四级",
-    "source_passage": "1 总则\n为保障宸甄科技信息资产安全，规范信息安全管理工作，特制定本制度。本制度适用于公司全\n体员工、实习生及第三方驻场人员。\n公司信息资产按敏感程度分为四级：公开级（可对外发布）、内部级（仅限公司内部）、秘密\n级（限指定项目组）、机密级（限核心管理层与指定人员）。文档与数据的密级由产生部门负\n责人定级，密级标注须出现在文档页眉。",
+    "source_passage": "1 总则\n为保障示例科技信息资产安全，规范信息安全管理工作，特制定本制度。本制度适用于公司全\n体员工、实习生及第三方驻场人员。\n公司信息资产按敏感程度分为四级：公开级（可对外发布）、内部级（仅限公司内部）、秘密\n级（限指定项目组）、机密级（限核心管理层与指定人员）。文档与数据的密级由产生部门负\n责人定级，密级标注须出现在文档页眉。",
     "source_file": "信息安全管理制度.pdf",
     "question_type": "fact"
   },
@@ -19,7 +19,7 @@
     "qid": "q003",
     "question": "咱们公司的员工手册是从哪天开始施行的？",
     "ground_truth_answer": "2025 年 1 月 1 日",
-    "source_passage": "本手册适用于宸甄科技全体正式员工、试用期员工及劳务外包人员。手册自 2025 年 1 月 1 日起施行，由人力资源部负责解释与修订。员工可在内网 HR 门户随时查阅最新版本。",
+    "source_passage": "本手册适用于示例科技全体正式员工、试用期员工及劳务外包人员。手册自 2025 年 1 月 1 日起施行，由人力资源部负责解释与修订。员工可在内网 HR 门户随时查阅最新版本。",
     "source_file": "员工手册.txt",
     "question_type": "fact"
   },
@@ -43,7 +43,7 @@
     "qid": "q006",
     "question": "制度里提到的“秘密级”信息资产具体是指什么范围？",
     "ground_truth_answer": "限指定项目组",
-    "source_passage": "1 总则\n为保障宸甄科技信息资产安全，规范信息安全管理工作，特制定本制度。本制度适用于公司全\n体员工、实习生及第三方驻场人员。\n公司信息资产按敏感程度分为四级：公开级（可对外发布）、内部级（仅限公司内部）、秘密\n级（限指定项目组）、机密级（限核心管理层与指定人员）。文档与数据的密级由产生部门负\n责人定级，密级标注须出现在文档页眉。",
+    "source_passage": "1 总则\n为保障示例科技信息资产安全，规范信息安全管理工作，特制定本制度。本制度适用于公司全\n体员工、实习生及第三方驻场人员。\n公司信息资产按敏感程度分为四级：公开级（可对外发布）、内部级（仅限公司内部）、秘密\n级（限指定项目组）、机密级（限核心管理层与指定人员）。文档与数据的密级由产生部门负\n责人定级，密级标注须出现在文档页眉。",
     "source_file": "信息安全管理制度.pdf",
     "question_type": "term"
   },
@@ -59,7 +59,7 @@
     "qid": "q008",
     "question": "想在线查看最新版员工手册，应该去哪个平台？",
     "ground_truth_answer": "内网 HR 门户",
-    "source_passage": "本手册适用于宸甄科技全体正式员工、试用期员工及劳务外包人员。手册自 2025 年 1 月 1 日起施行，由人力资源部负责解释与修订。员工可在内网 HR 门户随时查阅最新版本。",
+    "source_passage": "本手册适用于示例科技全体正式员工、试用期员工及劳务外包人员。手册自 2025 年 1 月 1 日起施行，由人力资源部负责解释与修订。员工可在内网 HR 门户随时查阅最新版本。",
     "source_file": "员工手册.txt",
     "question_type": "term"
   },
@@ -83,7 +83,7 @@
     "qid": "q011",
     "question": "给文档定好密级之后，密级标注必须写在文档的什么位置？",
     "ground_truth_answer": "文档页眉",
-    "source_passage": "1 总则\n为保障宸甄科技信息资产安全，规范信息安全管理工作，特制定本制度。本制度适用于公司全\n体员工、实习生及第三方驻场人员。\n公司信息资产按敏感程度分为四级：公开级（可对外发布）、内部级（仅限公司内部）、秘密\n级（限指定项目组）、机密级（限核心管理层与指定人员）。文档与数据的密级由产生部门负\n责人定级，密级标注须出现在文档页眉。",
+    "source_passage": "1 总则\n为保障示例科技信息资产安全，规范信息安全管理工作，特制定本制度。本制度适用于公司全\n体员工、实习生及第三方驻场人员。\n公司信息资产按敏感程度分为四级：公开级（可对外发布）、内部级（仅限公司内部）、秘密\n级（限指定项目组）、机密级（限核心管理层与指定人员）。文档与数据的密级由产生部门负\n责人定级，密级标注须出现在文档页眉。",
     "source_file": "信息安全管理制度.pdf",
     "question_type": "longtail"
   },
@@ -99,7 +99,7 @@
     "qid": "q013",
     "question": "员工手册的内容由哪个部门负责解释和修订？",
     "ground_truth_answer": "人力资源部",
-    "source_passage": "本手册适用于宸甄科技全体正式员工、试用期员工及劳务外包人员。手册自 2025 年 1 月 1 日起施行，由人力资源部负责解释与修订。员工可在内网 HR 门户随时查阅最新版本。",
+    "source_passage": "本手册适用于示例科技全体正式员工、试用期员工及劳务外包人员。手册自 2025 年 1 月 1 日起施行，由人力资源部负责解释与修订。员工可在内网 HR 门户随时查阅最新版本。",
     "source_file": "员工手册.txt",
     "question_type": "longtail"
   },
@@ -147,7 +147,7 @@
     "qid": "q019",
     "question": "功能分支的生命周期上限是多少天？",
     "ground_truth_answer": "单个功能分支生命周期不得超过 14 天",
-    "source_passage": "代码仓库统一托管于公司 GitLab（gitlab.chenzhen.tech），采用 GitFlow 分支模型。长期分支仅保留 main 与 develop，功能分支命名规范为 feature/需求编号-简述（如 feature/RAG-128-hybrid-retrieval），修复分支为 fix/缺陷编号-简述，发布分支为 release/版本号。单个功能分支生命周期不得超过 14 天，到期未合并的由技术负责人评估后关闭。",
+    "source_passage": "代码仓库统一托管于公司 GitLab（gitlab.example.com），采用 GitFlow 分支模型。长期分支仅保留 main 与 develop，功能分支命名规范为 feature/需求编号-简述（如 feature/RAG-128-hybrid-retrieval），修复分支为 fix/缺陷编号-简述，发布分支为 release/版本号。单个功能分支生命周期不得超过 14 天，到期未合并的由技术负责人评估后关闭。",
     "source_file": "研发管理制度.docx",
     "question_type": "fact"
   },
@@ -187,7 +187,7 @@
     "qid": "q024",
     "question": "GitFlow 分支模型里，哪些分支属于长期保留的？",
     "ground_truth_answer": "长期分支仅保留 main 与 develop",
-    "source_passage": "代码仓库统一托管于公司 GitLab（gitlab.chenzhen.tech），采用 GitFlow 分支模型。长期分支仅保留 main 与 develop，功能分支命名规范为 feature/需求编号-简述（如 feature/RAG-128-hybrid-retrieval），修复分支为 fix/缺陷编号-简述，发布分支为 release/版本号。单个功能分支生命周期不得超过 14 天，到期未合并的由技术负责人评估后关闭。",
+    "source_passage": "代码仓库统一托管于公司 GitLab（gitlab.example.com），采用 GitFlow 分支模型。长期分支仅保留 main 与 develop，功能分支命名规范为 feature/需求编号-简述（如 feature/RAG-128-hybrid-retrieval），修复分支为 fix/缺陷编号-简述，发布分支为 release/版本号。单个功能分支生命周期不得超过 14 天，到期未合并的由技术负责人评估后关闭。",
     "source_file": "研发管理制度.docx",
     "question_type": "term"
   },
@@ -227,7 +227,7 @@
     "qid": "q029",
     "question": "功能分支到期还没合并的话会怎么处理？",
     "ground_truth_answer": "到期未合并的由技术负责人评估后关闭",
-    "source_passage": "代码仓库统一托管于公司 GitLab（gitlab.chenzhen.tech），采用 GitFlow 分支模型。长期分支仅保留 main 与 develop，功能分支命名规范为 feature/需求编号-简述（如 feature/RAG-128-hybrid-retrieval），修复分支为 fix/缺陷编号-简述，发布分支为 release/版本号。单个功能分支生命周期不得超过 14 天，到期未合并的由技术负责人评估后关闭。",
+    "source_passage": "代码仓库统一托管于公司 GitLab（gitlab.example.com），采用 GitFlow 分支模型。长期分支仅保留 main 与 develop，功能分支命名规范为 feature/需求编号-简述（如 feature/RAG-128-hybrid-retrieval），修复分支为 fix/缺陷编号-简述，发布分支为 release/版本号。单个功能分支生命周期不得超过 14 天，到期未合并的由技术负责人评估后关闭。",
     "source_file": "研发管理制度.docx",
     "question_type": "longtail"
   },
@@ -483,7 +483,7 @@
     "qid": "q061",
     "question": "平时在家办公连VPN，如果中途离开没操作，多久会自动断开？",
     "ground_truth_answer": "30 分钟",
-    "source_passage": "5 网络与访问控制\n远程办公须通过公司 VPN 接入，VPN\n登录启用双因素认证（密码加动态令牌）。VPN 会话空闲 30 分钟自动断开。\n公司内网按研发区、办公区、访客区三区隔离，访客网络仅可访问互联网。无线网络\nSSID 为 ChenZhen-Staff，访客 SSID 为\nChenZhen-Guest，访客密码每日更换。",
+    "source_passage": "5 网络与访问控制\n远程办公须通过公司 VPN 接入，VPN\n登录启用双因素认证（密码加动态令牌）。VPN 会话空闲 30 分钟自动断开。\n公司内网按研发区、办公区、访客区三区隔离，访客网络仅可访问互联网。无线网络\nSSID 为 Corp-Staff，访客 SSID 为\nCorp-Guest，访客密码每日更换。",
     "source_file": "信息安全管理制度.pdf",
     "question_type": "fact"
   },
@@ -523,7 +523,7 @@
     "qid": "q066",
     "question": "登录VPN时要求的双因素认证，具体是指哪两种认证方式？",
     "ground_truth_answer": "密码加动态令牌",
-    "source_passage": "5 网络与访问控制\n远程办公须通过公司 VPN 接入，VPN\n登录启用双因素认证（密码加动态令牌）。VPN 会话空闲 30 分钟自动断开。\n公司内网按研发区、办公区、访客区三区隔离，访客网络仅可访问互联网。无线网络\nSSID 为 ChenZhen-Staff，访客 SSID 为\nChenZhen-Guest，访客密码每日更换。",
+    "source_passage": "5 网络与访问控制\n远程办公须通过公司 VPN 接入，VPN\n登录启用双因素认证（密码加动态令牌）。VPN 会话空闲 30 分钟自动断开。\n公司内网按研发区、办公区、访客区三区隔离，访客网络仅可访问互联网。无线网络\nSSID 为 Corp-Staff，访客 SSID 为\nCorp-Guest，访客密码每日更换。",
     "source_file": "信息安全管理制度.pdf",
     "question_type": "term"
   },
@@ -563,7 +563,7 @@
     "qid": "q071",
     "question": "接待客户时用的访客WiFi密码，更新频率是怎样的？",
     "ground_truth_answer": "每日更换",
-    "source_passage": "5 网络与访问控制\n远程办公须通过公司 VPN 接入，VPN\n登录启用双因素认证（密码加动态令牌）。VPN 会话空闲 30 分钟自动断开。\n公司内网按研发区、办公区、访客区三区隔离，访客网络仅可访问互联网。无线网络\nSSID 为 ChenZhen-Staff，访客 SSID 为\nChenZhen-Guest，访客密码每日更换。",
+    "source_passage": "5 网络与访问控制\n远程办公须通过公司 VPN 接入，VPN\n登录启用双因素认证（密码加动态令牌）。VPN 会话空闲 30 分钟自动断开。\n公司内网按研发区、办公区、访客区三区隔离，访客网络仅可访问互联网。无线网络\nSSID 为 Corp-Staff，访客 SSID 为\nCorp-Guest，访客密码每日更换。",
     "source_file": "信息安全管理制度.pdf",
     "question_type": "longtail"
   },
@@ -603,7 +603,7 @@
     "qid": "q076",
     "question": "P1级安全事件的处置进展需要多久同步一次？",
     "ground_truth_answer": "每2小时",
-    "source_passage": "6 应急响应\n发生数据泄露、勒索病毒、账号盗用等安全事件时，当事人须在发现后 30\n分钟内上报信息安全响应组（SRC），应急电话分机 5110，值班邮箱\nsoc@chenzhen.tech。\n安全事件按影响范围分为一般（P3）、严重（P2）、重大（P1）三级。P1\n级事件须在 15 分钟内上报 CTO 与安全委员会，并每 2 小时同步处置进展。",
+    "source_passage": "6 应急响应\n发生数据泄露、勒索病毒、账号盗用等安全事件时，当事人须在发现后 30\n分钟内上报信息安全响应组（SRC），应急电话分机 5110，值班邮箱\nsoc@example.com。\n安全事件按影响范围分为一般（P3）、严重（P2）、重大（P1）三级。P1\n级事件须在 15 分钟内上报 CTO 与安全委员会，并每 2 小时同步处置进展。",
     "source_file": "信息安全管理制度.pdf",
     "question_type": "fact"
   },

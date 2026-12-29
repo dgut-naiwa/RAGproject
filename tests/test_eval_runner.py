@@ -232,7 +232,7 @@ class TestSnapshotConfig:
 def _fake_result(tag, mode="full"):
     return {
         "meta": {
-            "tag": tag, "mode": mode, "finished_at": "2026-10-18T12:00:00",
+            "tag": tag, "mode": mode, "finished_at": "2026-12-23T12:00:00",
             "num_questions": 3, "k": 3,
             "config_snapshot": {"model_mode": "remote", "chat_model_name": "m",
                                 "embedding_model_name": "e",

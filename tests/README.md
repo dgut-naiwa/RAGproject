@@ -255,7 +255,7 @@ tests:    668 passed, 0 failed
 
 ### 未启动 Qdrant 容器时
 
-**实测同样全绿**（2026-10-26，停掉 `privrag-qdrant` 后跑 `pytest ..\tests\ -q`，26.68s）。P5 新增用例均为纯 mock，同样不依赖 Qdrant / MySQL / 外部模型。
+**实测同样全绿**（2026-12-24，停掉 `docqa-qdrant` 后跑 `pytest ..\tests\ -q`，26.68s）。P5 新增用例均为纯 mock，同样不依赖 Qdrant / MySQL / 外部模型。
 
 P2 检索链路与 P4 服务注册表单例的单测均已 mock Qdrant 访问，此前文档记录的 10 个 Agent 层真实依赖用例（`test_agent_tools` 4 个、`test_react_agent` 6 个）现已全部隔离，无需 Qdrant 服务即可通过。
 
@@ -264,7 +264,7 @@ P2 检索链路与 P4 服务注册表单例的单测均已 mock Qdrant 访问，
 ```powershell
 # 在项目根目录执行（--env-file 避免 MYSQL_DATABASE 等变量未设置的警告）
 docker compose --env-file docker/env/.env.dev up -d qdrant
-docker compose --env-file docker/env/.env.dev ps    # 确认 privrag-qdrant 状态为 Up
+docker compose --env-file docker/env/.env.dev ps    # 确认 docqa-qdrant 状态为 Up
 ```
 
 > 全部 668 个用例均通过 mock 隔离外部依赖（MySQL / DashScope / ChatOpenAI / ChatOllama / Ollama / Qdrant），实测 Qdrant 停止时仍全绿（其中评测层 95 个、混合架构层 65 个、P1 分块 22 个、P2/P3 检索链路 69 个、P4 热更新与引用 10 个，见上表「混合架构层」「评测层」「服务层」）。

@@ -14,7 +14,7 @@ from app.routers import eval_report
 def _make_report(tag: str, hit_doc: float, questions: int) -> dict:
     return {
         "meta": {"tag": tag, "preset": "hybrid", "mode": "full",
-                 "finished_at": "2026-10-23T18:59:35", "num_questions": questions},
+                 "finished_at": "2026-12-23T14:29:35", "num_questions": questions},
         "retrieval": {"num_questions": questions, "hit_rate_doc": hit_doc,
                       "hit_rate_passage": 0.9, "recall_content": 0.95},
         "retrieval_by_type": {"fact": {"num_questions": 10, "hit_rate_doc": 1.0}},
@@ -29,9 +29,9 @@ def _make_report(tag: str, hit_doc: float, questions: int) -> dict:
 
 @pytest.fixture
 def report_dir(tmp_path, monkeypatch):
-    day = tmp_path / "2026-10-23"
+    day = tmp_path / "2026-12-23"
     for name, tag, hit in [("a", "P2-hybrid", 1.0), ("b", "P2-dense-only", 0.975)]:
-        d = day / f"20261023_{name}_report"
+        d = day / f"20261223_{name}_report"
         d.mkdir(parents=True)
         (d / f"{d.name}.json").write_text(
             json.dumps(_make_report(tag, hit, 80), ensure_ascii=False), encoding="utf-8"
