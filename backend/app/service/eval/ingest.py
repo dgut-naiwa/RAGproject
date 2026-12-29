@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-'''评测语料批量入库 CLI：复用 Web 上传链路（与手工上传完全同构，执行文档 4.6）
+'''评测语料批量入库 CLI：复用 Web 上传链路（与手工上传完全同构）
 
 用法：
     uv run python -m app.service.eval.ingest

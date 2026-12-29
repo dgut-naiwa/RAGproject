@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""P3 查询优化单测（执行文档 7.2 / 第 10 章 test_query_enhancer.py）
+"""P3 查询优化单测
 
 覆盖验收点：
 - 两策略可配置启用：off 透传 / multi_query 多路召回+RRF 融合 / hyde 两路融合

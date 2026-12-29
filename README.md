@@ -1,6 +1,6 @@
 # 企业私有文档库检索问答系统
 
-[![CI](https://github.com/Chyeho/RAGproject/actions/workflows/ci.yml/badge.svg?branch=front_dev)](https://github.com/Chyeho/RAGproject/actions/workflows/ci.yml)
+[![CI](https://github.com/dgut-naiwa/RAGproject/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dgut-naiwa/RAGproject/actions/workflows/ci.yml)
 
 ## 第一章 项目介绍
 
@@ -188,7 +188,6 @@ RAGproject_demo/
 ├── scripts/                             # 启动与工具脚本
 │   ├── start-backend.ps1                # Windows 后端一键启动脚本
 │   ├── start-backend.sh                 # Linux 后端一键启动脚本
-│   ├── export_tech_doc.py               # 把技术文档.md 导出为 PDF（开发过程版备用，非对外提交版）
 │   ├── calibrate_abstain.py             # 拒答阈值标定（正/负样本扫描，输出推荐值）
 │   └── abstain_samples.json             # 标定样本（29 正 / 25 负）
 ├── tests/                               # 单元测试（668 个，运行方式见 tests/README.md）
@@ -197,18 +196,10 @@ RAGproject_demo/
 ├── .gitattributes
 ├── .gitignore
 ├── docs/                                # 项目文档目录
-│   ├── 技术文档.md                       # 项目阶段、创新点说明、期望与部署设计说明
 │   ├── 接口JSON契约文档.md                # 前后端接口契约（联调依据）
 │   ├── 账号管理说明文档.md                 # 角色/等级权限、管理员初始化、账号运维
 │   ├── 常见报错问题解决方案速查.md         # 高频报错与排查速查
-│   ├── development_docs/                # 各阶段开发执行文档
-│   │   ├── 0_前后端开发执行文档.md
-│   │   ├── 1_模型加载双模式改造执行文档.md
-│   │   ├── 2_RAG链路升级执行文档.md
-│   │   ├── 3_RAG+ReAct混合架构改造执行文档.md
-│   │   └── 4_账号管理模块重构执行文档.md
-│   ├── rag_eval_reports/                # RAG 评测实验报告归档
-│   └── 企业私有文档库检索问答系统技术文档.pdf               # 完整版技术文档（23 页，提交/评审用）
+│   └── rag_eval_reports/                # RAG 评测实验报告归档
 └── README.md
 ```
 
@@ -458,23 +449,6 @@ ReAct 复杂通道不是「模型自由发挥」，而是**模型选择函数 �
 - `GET /api/debug/tools` 暴露同一份清单；trace 中每步的 `action` / `action_input` / `observation` 就是完整调用回放，对应 MCP `tools/call` 的语义；
 - 规则路由新增 `kb_stats` 强规则（如「知识库有多少文档」「文档类型分布」），这类元问题会进入 ReAct 通道，用工具数字作答而不是让模型猜；
 - 当前实现是基于现有 JSON 协议的 MCP **风格**封装；若后续接真 MCP Server，只需替换 `tools/call` 的实现，模型决策与 trace 结构可保持不变。
-
-### 2.14 创新点摘要
-
-完整论述（含「常规做法 → 本项目做法 → 可验证证据」）见 [`docs/技术文档.md`](docs/技术文档.md) 的「创新点说明」章与 [`docs/企业私有文档库检索问答系统技术文档.pdf`](docs/企业私有文档库检索问答系统技术文档.pdf)。
-
-| 类别 | 创新点 | 一句话差异 |
-|---|---|---|
-| 技术 | 缓存按失效根因分层 | 用知识库版本号 + 对话历史指纹保证正确性，而非只靠 TTL 过期 |
-| 技术 | 拒答阈值语料标定 | 54 条真实样本扫描出 0.18，并识别「精排/RRF 分数不可比」陷阱（`score_source`） |
-| 技术 | 改写与生成解耦 | 改写只作用于检索，生成仍用原问题，避免改写污染答案 |
-| 技术 | 合成前缀 + 三级定位 | 分块注入 `[文档 > 章节]` 提升检索，定位前剔除以保证引用精确高亮 |
-| 技术 | ReAct / RAG 可降级双通道 | 复杂题走 Agent、失败无感降级 RAG；工具调用在 trace 中完整回放 |
-| 技术 | contextvar 零透传可观测 | 埋点失败只丢耗时不影响问答，纯 CSS 瀑布图无图表库依赖 |
-| 技术 | 离线 OCR 旁路 | 不依赖 VLM 授权，本地 RapidOCR 还原表格行结构，可内网部署 |
-| 应用 | 「宁可不答」+ 引用可溯源 | 证据不足直接拒答，引用点开定位原文并高亮，形成可审计闭环 |
-| 应用 | 零外部多模态依赖的私有化 | 一套 compose 起全栈，适配预算有限、数据不出内网的场景 |
-| 应用 | 评测前置 | 改检索参数先跑 260 题 A/B，指标不退化才进默认链路 |
 
 ## 第三章 安装运行指南
 

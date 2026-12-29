@@ -1,6 +1,6 @@
 '''确定性检索评测指标（无 LLM 参与，纯规则计算）
 
-命中判定两级（与执行文档 4.3 一致）：
+命中判定两级：
 - 文档级：检索结果 metadata.document_id == ground truth 的 document_id
 - 片段级：在文档级命中基础上，chunk 文本与 source_passage 的字符 n-gram
   重叠率（包含式：|A∩B| / min(|A|,|B|)）≥ 阈值（默认 0.6）

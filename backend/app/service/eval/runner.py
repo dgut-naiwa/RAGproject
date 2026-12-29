@@ -1,6 +1,6 @@
 '''评测编排 CLI：直接实例化现有链路对象（不动链路一行代码）
 
-用法（执行文档 4.4 / 6.6）：
+用法：
     uv run python -m app.service.eval.runner --tag P0-baseline --retrieval-only
     uv run python -m app.service.eval.runner --tag P0-baseline --full
     uv run python -m app.service.eval.runner --tag P2-hybrid-rerank --preset hybrid-rerank --full
@@ -47,7 +47,7 @@ from app.service.rag.vector_store import VectorStoreService
 from app.utils.config_handler import qdrant_conf, rag_conf, retrieval_conf
 from app.utils.logger_handler import logger
 
-# P2 四组链路预设（执行文档 6.6；overrides 优先于 retrieval_config.yml）
+# P2 四组链路预设（overrides 优先于 retrieval_config.yml）
 # legacy_k 标量覆盖仅对"全关闭"组合生效 → dense-only 借此得到 k=5 的 @5 同口径
 PRESETS: dict[str, dict] = {
     "legacy": {"hybrid": {"enabled": False}, "rerank": {"enabled": False}},           # 旧链路回退：dense k=legacy_k(3)
@@ -56,7 +56,7 @@ PRESETS: dict[str, dict] = {
     "hybrid-rerank": {"hybrid": {"enabled": True}, "rerank": {"enabled": True}},      # RRF(topn) → 精排 → top_k(5)
 }
 
-# P3 三组查询优化预设（执行文档 7.2）：基于 P2 最优链路 hybrid+rerank 强制开，只变
+# P3 三组查询优化预设：基于 P2 最优链路 hybrid+rerank 强制开，只变
 # query_optimize.mode；off 为对照组，检索口径等价 P2-hybrid-rerank
 _P3_BASE = {"hybrid": {"enabled": True}, "rerank": {"enabled": True}}
 PRESETS.update({
