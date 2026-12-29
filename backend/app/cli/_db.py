@@ -16,7 +16,7 @@ _IN_CONTAINER = os.path.exists("/.dockerenv")
 
 def resolve_mysql_params(host: str | None = None, port: int | None = None) -> dict:
     """解析 MySQL 连接参数"""
-    env_file = Path(os.environ.get("PRIVRAG_ENV_FILE", "") or DEFAULT_ENV_FILE)
+    env_file = Path(os.environ.get("DOCQA_ENV_FILE", "") or DEFAULT_ENV_FILE)
     parsed = parse_env_file(env_file)
 
     db_host = host or os.environ.get("MYSQL_HOST") or parsed.get("MYSQL_HOST") or "127.0.0.1"
@@ -32,9 +32,9 @@ def resolve_mysql_params(host: str | None = None, port: int | None = None) -> di
     return {
         "host": db_host,
         "port": db_port,
-        "user": os.environ.get("MYSQL_USER") or parsed.get("MYSQL_USER") or "privrag",
+        "user": os.environ.get("MYSQL_USER") or parsed.get("MYSQL_USER") or "docqa",
         "password": os.environ.get("MYSQL_PASSWORD") or parsed.get("MYSQL_PASSWORD") or "",
-        "database": os.environ.get("MYSQL_DATABASE") or parsed.get("MYSQL_DATABASE") or "privrag_dev",
+        "database": os.environ.get("MYSQL_DATABASE") or parsed.get("MYSQL_DATABASE") or "docqa_dev",
     }
 
 

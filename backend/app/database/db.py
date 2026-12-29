@@ -11,9 +11,9 @@ from app.utils.logger_handler import logger
 # 数据库连接参数：环境变量提供，本地开发有默认值；docker 部署通过 compose 注入覆盖
 DB_HOST     = os.getenv("MYSQL_HOST", "127.0.0.1")
 DB_PORT     = os.getenv("MYSQL_PORT", "3306")
-DB_USER     = os.getenv("MYSQL_USER", "privrag")
-DB_PASSWORD = os.getenv("MYSQL_PASSWORD", "privrag_dev_123456")
-DB_DATABASE = os.getenv("MYSQL_DATABASE", "privrag_dev")
+DB_USER     = os.getenv("MYSQL_USER", "docqa")
+DB_PASSWORD = os.getenv("MYSQL_PASSWORD", "docqa_dev_123456")
+DB_DATABASE = os.getenv("MYSQL_DATABASE", "docqa_dev")
 
 DATABASE_URL = (
     f"mysql+aiomysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_DATABASE}"

@@ -58,18 +58,18 @@ const props = defineProps({
 
 /** 阶段配色：按语义固定，同一阶段在每次请求里颜色一致，方便对比 */
 const SPAN_COLORS = {
-  路由判定: '#8E4EC6',
-  检索: '#378ADD',
-  生成: '#185FA5',
-  缓存命中: '#12A594',
+  路由判定: '#134E4A',
+  检索: '#0F766E',
+  生成: '#0E7490',
+  缓存命中: '#2DD4BF',
   精排: '#F2A93B',
-  'RRF 融合': '#12A594',
-  '召回·向量': '#378ADD',
-  '召回·BM25': '#85B7EB',
+  'RRF 融合': '#14B8A6',
+  '召回·向量': '#0F766E',
+  '召回·BM25': '#5EEAD4',
 }
 
 function colorOf(name) {
-  return SPAN_COLORS[name] || '#888780'
+  return SPAN_COLORS[name] || '#6B8582'
 }
 
 function formatMs(ms) {
@@ -167,7 +167,7 @@ function niceStep(raw) {
 .wf-scale {
   position: relative;
   height: 100%;
-  border-bottom: 1px solid var(--border-light, #e5e6eb);
+  border-bottom: 1px solid var(--border-light, #e3ecea);
 }
 
 .wf-tick {
@@ -182,7 +182,7 @@ function niceStep(raw) {
   left: 0;
   transform: translateX(-50%);
   font-size: 11px;
-  color: var(--text-tertiary, #a9aeb8);
+  color: var(--text-tertiary, #98b3b0);
   white-space: nowrap;
 }
 
@@ -201,7 +201,7 @@ function niceStep(raw) {
 }
 
 .wf-row:hover {
-  background-color: var(--bg-hover, #f7f8fa);
+  background-color: var(--bg-hover, #f1f8f6);
 }
 
 .wf-name {

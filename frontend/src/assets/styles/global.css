@@ -1,5 +1,5 @@
 /* ============================================================
-   宸甄 PrivRAG 全局样式
+   企业私有文档库检索问答系统 全局样式
    ============================================================ */
 * {
   margin: 0;
@@ -41,7 +41,7 @@ body {
   padding: 20px;
 }
 
-/* Element Plus 主按钮统一为品牌蓝紫渐变 */
+/* Element Plus 主按钮统一为深墨绿渐变 */
 .el-button--primary {
   --el-button-text-color: #ffffff;
   --el-button-hover-text-color: #ffffff;
@@ -67,17 +67,35 @@ body {
   border-color: transparent;
 }
 
-/* Element Plus 主题色统一（蓝紫） */
+/* Element Plus 主题色统一（深墨绿 + 薄荷青点缀） */
 :root {
   --el-color-primary: var(--brand-color);
-  --el-color-primary-light-3: var(--brand-color-hover);
-  --el-color-primary-light-5: #8FA3F2;
-  --el-color-primary-light-7: #B4C0F8;
-  --el-color-primary-light-8: #CBD4FB;
+  --el-color-primary-light-3: #3E6967;
+  --el-color-primary-light-5: #6C9390;
+  --el-color-primary-light-7: #9BBDB9;
+  --el-color-primary-light-8: #B7D4D0;
   --el-color-primary-light-9: var(--brand-color-light);
   --el-color-primary-dark-2: var(--brand-color-active);
   --el-color-danger: var(--danger);
   --el-color-success: var(--success);
+}
+
+/* 输入框聚焦时以薄荷青描边，呼应辅助色 */
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--brand-mint) inset !important;
+}
+
+/* 复选框 / 单选框选中态 */
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-radio__input.is-checked .el-radio__inner {
+  background-color: var(--brand-color);
+  border-color: var(--brand-color);
+}
+
+.el-checkbox__input.is-checked + .el-checkbox__label,
+.el-radio__input.is-checked + .el-radio__label {
+  color: var(--brand-color);
 }
 
 /* 滚动条（轻量适配） */
@@ -86,11 +104,11 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-thumb {
-  background-color: #C9CDD4;
+  background-color: #BFD2CF;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #A8AFC0;
+  background-color: #98B3B0;
 }
 ::-webkit-scrollbar-track {
   background-color: transparent;

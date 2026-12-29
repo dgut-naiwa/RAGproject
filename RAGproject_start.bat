@@ -7,7 +7,7 @@ set "ENVFILE=docker\env\.env.dev"
 set "TIMEOUT=%SystemRoot%\System32\timeout.exe"
 
 echo ============================================================
-echo   PrivRAG 一键启动（启动方式二：容器跑中间件 + 本地跑前后端）
+echo   企业私有文档库检索问答系统 一键启动（启动方式二：容器跑中间件 + 本地跑前后端）
 echo ============================================================
 echo.
 
@@ -55,7 +55,7 @@ echo [2/4] 等待 MySQL 就绪（最长 120 秒）...
 set /a waitsec=0
 :waitdb
 set "dbstate="
-for /f "usebackq tokens=*" %%s in (`docker inspect --format "{{.State.Health.Status}}" privrag-mysql 2^>nul`) do set "dbstate=%%s"
+for /f "usebackq tokens=*" %%s in (`docker inspect --format "{{.State.Health.Status}}" docqa-mysql 2^>nul`) do set "dbstate=%%s"
 if /i "!dbstate!"=="healthy" goto dbready
 set /a waitsec+=2
 if !waitsec! geq 120 goto dbtimeout
@@ -64,7 +64,7 @@ goto waitdb
 
 :dbtimeout
 echo [警告] MySQL 120 秒内未就绪，后端可能连不上数据库。
-echo        排查：docker logs privrag-mysql
+echo        排查：docker logs docqa-mysql
 goto startservices
 
 :dbready
@@ -82,7 +82,7 @@ if not exist "backend\.venv" (
 )
 
 echo [3/4] 在新窗口启动后端（端口 18000）...
-start "PrivRAG-Backend" /d "%~dp0" powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\start-backend.ps1"
+start "企业私有文档库检索问答系统-Backend" /d "%~dp0" powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\start-backend.ps1"
 
 rem ------------------------------------------------------------------
 rem 5. 前端：首次运行先装依赖，然后在新窗口启动
@@ -95,7 +95,7 @@ if not exist "frontend\node_modules" (
 )
 
 echo [4/4] 在新窗口启动前端（端口 13000）...
-start "PrivRAG-Frontend" /d "%~dp0frontend" cmd /k "echo ============================================================ & echo   登录账号 : admin & echo   登录密码 : ChangeMe_Admin_2026 & echo   访问地址 : http://localhost:13000 & echo ============================================================ & echo. & npm run dev"
+start "企业私有文档库检索问答系统-Frontend" /d "%~dp0frontend" cmd /k "echo ============================================================ & echo   登录账号 : admin & echo   登录密码 : ChangeMe_Admin_2026 & echo   访问地址 : http://localhost:13000 & echo ============================================================ & echo. & npm run dev"
 
 rem ------------------------------------------------------------------
 rem 6. 等后端接口响应
@@ -117,7 +117,7 @@ echo [成功] 后端已就绪：!api!
 goto summary
 
 :apitimeout
-echo [警告] 后端 60 秒内未响应，请查看 "PrivRAG-Backend" 窗口里的报错信息。
+echo [警告] 后端 60 秒内未响应，请查看 "企业私有文档库检索问答系统-Backend" 窗口里的报错信息。
 
 :summary
 echo.

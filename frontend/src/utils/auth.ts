@@ -4,9 +4,9 @@
  */
 import type { PermissionKey, User } from '../types/api'
 
-const TOKEN_KEY = 'privrag_token'
-const USER_KEY = 'privrag_user'
-const REMEMBER_KEY = 'privrag_remember'
+const TOKEN_KEY = 'docqa_token'
+const USER_KEY = 'docqa_user'
+const REMEMBER_KEY = 'docqa_remember'
 
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY)
@@ -63,5 +63,5 @@ export function clearLoginState(): void {
   localStorage.removeItem(TOKEN_KEY)
   localStorage.removeItem(USER_KEY)
   localStorage.removeItem(REMEMBER_KEY)
-  sessionStorage.removeItem('privrag_chat_draft')
+  sessionStorage.removeItem('docqa_chat_draft')
 }

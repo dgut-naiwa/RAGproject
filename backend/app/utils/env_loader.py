@@ -13,7 +13,7 @@
   本加载器只做兜底，不覆盖任何已有值
 - 手写解析器：不引入 python-dotenv 依赖，保持 uv.lock 不动
 
-默认读取 docker/env/.env.dev；可用环境变量 PRIVRAG_ENV_FILE 指定其他文件
+默认读取 docker/env/.env.dev；可用环境变量 DOCQA_ENV_FILE 指定其他文件
 （如生产环境 .env.prod）。
 '''
 import os
@@ -82,14 +82,14 @@ def load_model_env(env_file: str | Path | None = None) -> dict[str, str]:
     """按白名单把 env 文件中的模型配置注入 os.environ（仅注入缺失键）
 
     Args:
-        env_file: env 文件路径；None 时先看 PRIVRAG_ENV_FILE 环境变量，
+        env_file: env 文件路径；None 时先看 DOCQA_ENV_FILE 环境变量，
                   再回退默认的 docker/env/.env.dev
 
     Returns:
         实际注入的键值 dict（文件缺失/无白名单命中时为空 dict）
     """
     if env_file is None:
-        env_file = os.environ.get("PRIVRAG_ENV_FILE", "") or DEFAULT_ENV_FILE
+        env_file = os.environ.get("DOCQA_ENV_FILE", "") or DEFAULT_ENV_FILE
     parsed = parse_env_file(Path(env_file))
     injected: dict[str, str] = {}
     for key in MODEL_ENV_WHITELIST:

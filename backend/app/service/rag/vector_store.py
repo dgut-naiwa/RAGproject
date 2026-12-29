@@ -15,7 +15,7 @@ from app.service.rag.chunking import chunk_file                                 
 
 # chunk ID 确定性命名空间：同一 document_id + chunk_index 生成的 ID 稳定，
 # 重建向量时按 ID 覆盖（upsert），保证幂等
-CHUNK_ID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_DNS, "privrag.chunk.v1")
+CHUNK_ID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_DNS, "docqa.chunk.v1")
 
 
 def build_chunk_id(document_id: int, chunk_index: int) -> str:

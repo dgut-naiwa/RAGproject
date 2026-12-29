@@ -35,7 +35,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MD = ROOT / "docs" / "技术文档.md"
-DEFAULT_OUT = ROOT / "docs" / "PrivRAG技术文档.pdf"
+DEFAULT_OUT = ROOT / "docs" / "企业私有文档库检索问答系统技术文档.pdf"
 
 BROWSER_CANDIDATES = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -254,7 +254,7 @@ def markdown_to_html(text: str) -> str:
 # ----------------------------------------------------------------------
 # HTML / PDF
 # ----------------------------------------------------------------------
-def build_html(md_text: str, title: str = "PrivRAG 技术文档") -> str:
+def build_html(md_text: str, title: str = "企业私有文档库检索问答系统技术文档") -> str:
     lines = md_text.splitlines()
     body_md = "\n".join(lines[1:]).lstrip() if lines and lines[0].startswith("# ") else md_text
     today = datetime.date.today().strftime("%Y年%m月%d日")
@@ -263,9 +263,9 @@ def build_html(md_text: str, title: str = "PrivRAG 技术文档") -> str:
 <head><meta charset="utf-8"><title>{title}</title><style>{CSS}</style></head>
 <body>
 <section class="cover">
-  <div class="tag">企业私有知识库问答系统</div>
+  <div class="tag">企业私有文档库检索问答系统</div>
   <h1>{title}</h1>
-  <div class="sub">宸甄企业私有知识库问答系统</div>
+  <div class="sub">企业私有文档库检索问答系统</div>
   <div class="rule"></div>
   <table>
     <tr><th>文档类型</th><td>技术文档（阶段进展 / 创新点说明 / 项目期望 / 容器化部署）</td></tr>

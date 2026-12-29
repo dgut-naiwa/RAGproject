@@ -3,9 +3,7 @@
     <!-- ================= 顶部导航栏 ================= -->
     <header class="layout-header">
       <div class="header-left">
-        <div class="logo-chip">
-          <img class="header-logo" :src="horizontalLogo" alt="宸甄 PrivRAG" />
-        </div>
+        <BrandLogo theme="dark" size="sm" />
       </div>
 
       <div class="header-right">
@@ -90,7 +88,7 @@ import {
   Timer,
   TrendCharts,
 } from '@element-plus/icons-vue'
-import horizontalLogo from '../assets/images/宸甄 PrivRAG 企业私有知识库问答系统logo.png'
+import BrandLogo from '../components/BrandLogo.vue'
 import { getUser, setUser, clearLoginState, hasPermission } from '../utils/auth'
 import { logout, getMe } from '../api/auth'
 
@@ -186,33 +184,15 @@ async function handleCommand(command) {
   justify-content: space-between;
   height: var(--header-height);
   padding: 0 20px;
-  background: var(--brand-gradient);
+  background: linear-gradient(90deg, #0F3D3E 0%, #134E4A 60%, #115E59 100%);
   flex-shrink: 0;
-  box-shadow: 0 2px 10px rgba(30, 55, 160, 0.22);
+  border-bottom: 1px solid rgba(45, 212, 191, 0.22);
+  box-shadow: 0 2px 10px rgba(15, 61, 62, 0.24);
 }
 
 .header-left {
   display: flex;
   align-items: center;
-}
-
-/* Logo 是深藏青文字 + 蓝色立方体，直接压在蓝紫渐变上对比度不足；
-   用白色胶囊底托起来，既保留品牌原色又保证清晰可读 */
-.logo-chip {
-  display: flex;
-  align-items: center;
-  height: 46px;
-  padding: 0 12px;
-  border-radius: 10px;
-  background-color: rgba(255, 255, 255, 0.97);
-  box-shadow: 0 2px 8px rgba(12, 26, 90, 0.22);
-}
-
-.header-logo {
-  display: block;
-  height: 34px;
-  width: auto;
-  object-fit: contain;
 }
 
 .header-right {
@@ -231,7 +211,7 @@ async function handleCommand(command) {
 }
 
 .user-trigger:hover {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(45, 212, 191, 0.16);
 }
 
 .user-avatar {
@@ -241,9 +221,9 @@ async function handleCommand(command) {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  background-color: rgba(45, 212, 191, 0.22);
+  color: #CCFBF1;
+  border: 1px solid rgba(94, 234, 212, 0.48);
 }
 
 .user-name {
@@ -254,14 +234,14 @@ async function handleCommand(command) {
 .user-role {
   padding: 1px 8px;
   border-radius: 10px;
-  background-color: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
+  background-color: rgba(45, 212, 191, 0.2);
+  color: #CCFBF1;
   font-size: 12px;
   line-height: 18px;
 }
 
 .user-caret {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(204, 251, 241, 0.78);
 }
 
 /* ------- 主体区域 ------- */
@@ -274,7 +254,8 @@ async function handleCommand(command) {
 /* 左侧侧边菜单栏 */
 .layout-sidebar {
   width: var(--sidebar-width);
-  background: var(--brand-gradient);
+  background: linear-gradient(180deg, #134E4A 0%, #0F3D3E 100%);
+  border-right: 1px solid rgba(45, 212, 191, 0.14);
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -292,7 +273,7 @@ async function handleCommand(command) {
   margin-top: auto;
   flex-shrink: 0;
   padding: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(45, 212, 191, 0.18);
 }
 
 .settings-entry {
@@ -311,17 +292,19 @@ async function handleCommand(command) {
 }
 
 .settings-entry:hover {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(45, 212, 191, 0.15);
 }
 
 .settings-entry:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.75);
+  outline: 2px solid rgba(94, 234, 212, 0.75);
   outline-offset: 2px;
 }
 
 /* 当前就在系统设置页时，齿轮保持与其他菜单选中态一致的底色 */
 .settings-entry.is-active {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.12));
+  background: linear-gradient(90deg, rgba(45, 212, 191, 0.28), rgba(45, 212, 191, 0.1));
+  box-shadow: inset 3px 0 0 #2DD4BF;
+  color: #ffffff;
 }
 
 .sidebar-menu :deep(.el-menu-item) {
@@ -332,11 +315,14 @@ async function handleCommand(command) {
 }
 
 .sidebar-menu :deep(.el-menu-item:hover) {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(45, 212, 191, 0.15);
+  color: #CCFBF1;
 }
 
 .sidebar-menu :deep(.el-menu-item.is-active) {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.12));
+  background: linear-gradient(90deg, rgba(45, 212, 191, 0.28), rgba(45, 212, 191, 0.1));
+  box-shadow: inset 3px 0 0 #2DD4BF;
+  color: #ffffff;
   font-weight: 600;
 }
 

@@ -77,7 +77,7 @@
               <!-- AI 回答：前置角色标识 -->
               <div v-if="msg.role === 'assistant'" class="bubble-role">
                 <el-icon :size="13"><MagicStick /></el-icon>
-                <span>宸甄 PrivRAG</span>
+                <span>企业私有文档库检索问答系统</span>
               </div>
               <div class="bubble-text">{{ msg.content }}</div>
 
@@ -131,7 +131,7 @@
             <div class="bubble bubble-ai thinking-bubble">
               <div class="bubble-role">
                 <el-icon :size="13"><MagicStick /></el-icon>
-                <span>宸甄 PrivRAG</span>
+                <span>企业私有文档库检索问答系统</span>
               </div>
               <div class="thinking">
                 <span class="thinking-dots"><i></i><i></i><i></i></span>
@@ -146,8 +146,8 @@
           <div class="chat-empty-icon">
             <el-icon :size="40"><ChatLineRound /></el-icon>
           </div>
-          <p class="chat-empty-title">欢迎使用宸甄 PrivRAG</p>
-          <p class="chat-empty-desc">企业私有知识库问答系统 · 输入问题开始对话，回答将附带知识库引用来源</p>
+          <p class="chat-empty-title">欢迎使用企业私有文档库检索问答系统</p>
+          <p class="chat-empty-desc">企业私有文档库检索问答系统 · 输入问题开始对话，回答将附带知识库引用来源</p>
         </div>
       </div>
 
@@ -243,9 +243,9 @@ import { previewDocument } from '../../api/documents'
 
 // ---------------- 数据 ----------------
 // 输入草稿暂存：切换页面（组件卸载）或刷新后仍能恢复，避免手误点走导致内容丢失
-const DRAFT_KEY = 'privrag_chat_draft'
+const DRAFT_KEY = 'docqa_chat_draft'
 // 侧栏收起状态：记住用户上一次的选择，刷新/切换页面后保持不变
-const SIDEBAR_KEY = 'privrag_chat_sidebar_collapsed'
+const SIDEBAR_KEY = 'docqa_chat_sidebar_collapsed'
 
 const conversations = ref([])
 const activeId = ref(null)
@@ -683,7 +683,7 @@ function scrollToBottom() {
 }
 
 .conversation-item:hover {
-  background-color: #eef1f5;
+  background-color: #edf7f5;
 }
 
 .conversation-item.active {
@@ -764,7 +764,8 @@ function scrollToBottom() {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background-color: var(--brand-color-light);
+  background: linear-gradient(135deg, #E6F5F2 0%, #D3F3EE 100%);
+  border: 1px solid rgba(45, 212, 191, 0.4);
   color: var(--brand-color);
   margin-bottom: 20px;
 }
@@ -801,6 +802,7 @@ function scrollToBottom() {
 
 .bubble-user {
   background: var(--brand-gradient-soft);
+  border: 1px solid rgba(45, 212, 191, 0.25);
   color: var(--text-main);
 }
 
@@ -822,10 +824,10 @@ function scrollToBottom() {
 /* ------- AI 思考中占位 ------- */
 .thinking-bubble {
   /* 浅品牌底色 + 描边，避免白底白框在页面里"消失" */
-  background-color: #f8f9ff;
+  background-color: #f3fbf9;
   border-color: var(--brand-color-light-hover);
   animation: thinking-in 0.22s ease-out;
-  box-shadow: 0 0 0 3px rgba(43, 79, 224, 0.06), var(--shadow-card);
+  box-shadow: 0 0 0 3px rgba(15, 61, 62, 0.06), var(--shadow-card);
 }
 
 .thinking {
@@ -860,7 +862,7 @@ function scrollToBottom() {
 
 .thinking-text {
   font-size: 13px;
-  color: #4e5969;
+  color: #3f5755;
   letter-spacing: 0.2px;
 }
 
@@ -1004,7 +1006,7 @@ function scrollToBottom() {
 }
 
 .citation-item.is-clickable:hover {
-  background-color: var(--bg-hover, #f4f6fa);
+  background-color: var(--bg-hover, #f1f8f6);
 }
 
 .citation-item.is-clickable:focus-visible {
@@ -1064,7 +1066,7 @@ function scrollToBottom() {
   font-size: 13px;
   line-height: 1.85;
   color: var(--text-main);
-  background-color: var(--bg-page, #fafbfc);
+  background-color: var(--bg-page, #f8fcfb);
   border: 1px solid var(--border-light);
   border-radius: 8px;
   white-space: pre-wrap;

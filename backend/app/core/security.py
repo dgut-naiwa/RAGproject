@@ -7,7 +7,7 @@ import bcrypt
 import jwt
 
 # JWT 密钥：优先取环境变量，开发环境提供默认值
-SECRET_KEY = os.environ.get("SECRET_KEY", "privrag-dev-secret-key-change-in-prod")
+SECRET_KEY = os.environ.get("SECRET_KEY", "docqa-dev-secret-key-change-in-prod")
 ALGORITHM = "HS256"
 # remember=true 有效期 7 天，否则 24 小时（可用环境变量覆盖）
 EXPIRE_DAYS_REMEMBER = int(os.environ.get("JWT_EXPIRE_DAYS_REMEMBER", "7"))

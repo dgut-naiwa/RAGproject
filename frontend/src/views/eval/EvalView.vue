@@ -358,7 +358,7 @@ function renderTrend() {
       groups[key].push(row)
     })
 
-  const colors = ['#2B4FE0', '#12A594', '#F2A93B']
+  const colors = ['#0F766E', '#2DD4BF', '#F2A93B']
   const series = Object.entries(groups).map(([name, rows], index) => ({
     name,
     type: 'line',
@@ -372,12 +372,12 @@ function renderTrend() {
   trendChart.setOption({
     grid: { left: 44, right: 16, top: 28, bottom: 40 },
     tooltip: { trigger: 'axis', valueFormatter: (v) => `${(v * 100).toFixed(2)}%` },
-    legend: { top: 0, icon: 'circle', textStyle: { color: '#86909C', fontSize: 12 } },
-    xAxis: { type: 'category', axisLabel: { color: '#86909C', fontSize: 11 }, axisLine: { lineStyle: { color: '#E5E6EB' } } },
+    legend: { top: 0, icon: 'circle', textStyle: { color: '#5F7371', fontSize: 12 } },
+    xAxis: { type: 'category', axisLabel: { color: '#5F7371', fontSize: 11 }, axisLine: { lineStyle: { color: '#E3ECEA' } } },
     yAxis: {
       type: 'value', min: 0, max: 1,
-      axisLabel: { color: '#86909C', fontSize: 11, formatter: (v) => `${Math.round(v * 100)}%` },
-      splitLine: { lineStyle: { color: '#F2F3F5' } },
+      axisLabel: { color: '#5F7371', fontSize: 11, formatter: (v) => `${Math.round(v * 100)}%` },
+      splitLine: { lineStyle: { color: '#F1F7F5' } },
     },
     series,
   })
@@ -395,18 +395,18 @@ function renderTypes() {
     xAxis: {
       type: 'category',
       data: names,
-      axisLabel: { color: '#86909C', fontSize: 11 },
-      axisLine: { lineStyle: { color: '#E5E6EB' } },
+      axisLabel: { color: '#5F7371', fontSize: 11 },
+      axisLine: { lineStyle: { color: '#E3ECEA' } },
     },
     yAxis: {
       type: 'value', min: 0, max: 1,
-      axisLabel: { color: '#86909C', fontSize: 11, formatter: (v) => `${Math.round(v * 100)}%` },
-      splitLine: { lineStyle: { color: '#F2F3F5' } },
+      axisLabel: { color: '#5F7371', fontSize: 11, formatter: (v) => `${Math.round(v * 100)}%` },
+      splitLine: { lineStyle: { color: '#F1F7F5' } },
     },
     series: [{
       type: 'bar',
       barWidth: '42%',
-      itemStyle: { color: '#2B4FE0', borderRadius: [4, 4, 0, 0] },
+      itemStyle: { color: '#0F766E', borderRadius: [4, 4, 0, 0] },
       data: names.map((n) => byType[n]?.hit_rate_doc ?? 0),
     }],
   })
@@ -486,12 +486,12 @@ onBeforeUnmount(() => {
 }
 
 .report-item:hover {
-  background-color: var(--bg-hover, #f7f8fa);
+  background-color: var(--bg-hover, #f1f8f6);
 }
 
 .report-item.active {
-  background-color: #eef2ff;
-  border-left-color: var(--brand-color, #2b4fe0);
+  background-color: #e6f5f2;
+  border-left-color: var(--brand-color, #0f3d3e);
 }
 
 .report-head {
@@ -509,7 +509,7 @@ onBeforeUnmount(() => {
 
 .report-rate {
   font-size: 12px;
-  color: var(--brand-color, #2b4fe0);
+  color: var(--brand-color, #0f3d3e);
   font-variant-numeric: tabular-nums;
 }
 
@@ -519,7 +519,7 @@ onBeforeUnmount(() => {
   gap: 4px;
   margin-top: 4px;
   font-size: 11px;
-  color: var(--text-tertiary, #86909c);
+  color: var(--text-tertiary, #5f7371);
 }
 
 .dot {
@@ -529,13 +529,13 @@ onBeforeUnmount(() => {
 .mode-tag {
   padding: 0 4px;
   font-size: 10px;
-  color: var(--text-tertiary, #86909c);
-  border: 0.5px solid var(--border-light, #e5e6eb);
+  color: var(--text-tertiary, #5f7371);
+  border: 0.5px solid var(--border-light, #e3ecea);
   border-radius: 3px;
 }
 
 .metric-muted {
-  color: var(--text-tertiary, #a9aeb8);
+  color: var(--text-tertiary, #98b3b0);
 }
 
 .report-compare {
@@ -584,7 +584,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 6px;
   padding: 12px 14px;
-  background-color: var(--bg-page, #f7f8fa);
+  background-color: var(--bg-page, #f6faf9);
   border-radius: 6px;
 }
 
@@ -616,7 +616,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 8px;
   padding-top: 10px;
-  border-top: 1px solid var(--border-light, #f2f3f5);
+  border-top: 1px solid var(--border-light, #f1f7f5);
 }
 
 .block-head {
@@ -656,14 +656,14 @@ onBeforeUnmount(() => {
 .compare-table td {
   padding: 7px 10px;
   text-align: left;
-  border-bottom: 1px solid var(--border-light, #f2f3f5);
+  border-bottom: 1px solid var(--border-light, #f1f7f5);
   font-variant-numeric: tabular-nums;
 }
 
 .compare-table th {
   color: var(--text-secondary);
   font-weight: 500;
-  background-color: var(--bg-page, #f7f8fa);
+  background-color: var(--bg-page, #f6faf9);
 }
 
 .delta-up {
@@ -707,7 +707,7 @@ onBeforeUnmount(() => {
 
 .passage {
   padding: 6px 8px;
-  background-color: var(--bg-page, #f7f8fa);
+  background-color: var(--bg-page, #f6faf9);
   border-radius: 4px;
   white-space: pre-wrap;
   word-break: break-all;
@@ -715,7 +715,7 @@ onBeforeUnmount(() => {
 
 .passage-idx {
   margin-right: 6px;
-  color: var(--brand-color, #2b4fe0);
+  color: var(--brand-color, #0f3d3e);
 }
 
 .detail-pager {

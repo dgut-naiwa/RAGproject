@@ -5,7 +5,7 @@ allow_knowledge_file_type:
 - doc
 - md
 - xlsx
-collection_name: privrag_dev
+collection_name: docqa_dev
 data_path: data
 host: 127.0.0.1
 # 宿主机映射端口（Docker 内由 QDRANT_PORT=6333 环境变量覆盖）

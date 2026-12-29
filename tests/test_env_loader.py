@@ -82,10 +82,10 @@ class TestLoadModelEnv:
         with patch.dict(os.environ, {}, clear=False):
             assert load_model_env(tmp_path / "nope.env") == {}
 
-    def test_privrag_env_file_override(self, tmp_path):
-        """PRIVRAG_ENV_FILE 环境变量可指定其他 env 文件"""
+    def test_docqa_env_file_override(self, tmp_path):
+        """DOCQA_ENV_FILE 环境变量可指定其他 env 文件"""
         f = _write_env(tmp_path / "b.env", "RERANK_MODEL=gte-rerank-v2-custom\n")
-        with patch.dict(os.environ, {"PRIVRAG_ENV_FILE": str(f)}):
+        with patch.dict(os.environ, {"DOCQA_ENV_FILE": str(f)}):
             os.environ.pop("RERANK_MODEL", None)
             injected = load_model_env()
             assert injected == {"RERANK_MODEL": "gte-rerank-v2-custom"}

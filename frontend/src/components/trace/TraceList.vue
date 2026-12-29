@@ -38,10 +38,10 @@ defineProps({
 defineEmits(['select'])
 
 const ROUTE_META = {
-  rag_direct: { label: 'RAG 直调', color: '#2B4FE0', bg: '#DCE4FF' },
+  rag_direct: { label: 'RAG 直调', color: '#0F766E', bg: '#E6F5F2' },
   rag_direct_fallback: { label: '降级直调', color: '#854F0B', bg: '#FAEEDA' },
   non_business: { label: '非业务直达', color: '#5F5E5A', bg: '#F1EFE8' },
-  react: { label: 'ReAct', color: '#534AB7', bg: '#EEEDFE' },
+  react: { label: 'ReAct', color: '#134E4A', bg: '#D3EEEA' },
   cache_hit: { label: '缓存命中', color: '#0F6E56', bg: '#E1F5EE' },
 }
 
@@ -103,12 +103,12 @@ function formatMs(ms) {
 }
 
 .trace-item:hover {
-  background-color: var(--bg-hover, #f7f8fa);
+  background-color: var(--bg-hover, #f1f8f6);
 }
 
 .trace-item.active {
-  background-color: #eef2ff;
-  border-left-color: var(--brand-color, #2b4fe0);
+  background-color: #e6f5f2;
+  border-left-color: var(--brand-color, #0f3d3e);
 }
 
 .item-head {
@@ -116,7 +116,7 @@ function formatMs(ms) {
   align-items: center;
   justify-content: space-between;
   font-size: 11px;
-  color: var(--text-tertiary, #86909c);
+  color: var(--text-tertiary, #5f7371);
   font-variant-numeric: tabular-nums;
 }
 

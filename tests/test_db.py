@@ -18,8 +18,8 @@ class TestDatabaseUrl:
 
     def test_contains_defaults(self):
         """默认参数（环境变量缺省时）应出现在连接串中"""
-        assert "privrag" in db.DATABASE_URL
-        assert "privrag_dev" in db.DATABASE_URL
+        assert "docqa" in db.DATABASE_URL
+        assert "docqa_dev" in db.DATABASE_URL
         assert "127.0.0.1" in db.DATABASE_URL
 
     def test_engine_is_async(self):

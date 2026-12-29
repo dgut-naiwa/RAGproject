@@ -392,7 +392,7 @@ onMounted(reload)
 
 .state-hint {
   font-size: 12px;
-  color: var(--text-tertiary, #a9aeb8);
+  color: var(--text-tertiary, #98b3b0);
 }
 
 /* ------- 指标卡 ------- */
@@ -407,7 +407,7 @@ onMounted(reload)
   flex-direction: column;
   gap: 6px;
   padding: 12px 14px;
-  background-color: var(--bg-page, #f7f8fa);
+  background-color: var(--bg-page, #f6faf9);
   border-radius: 6px;
 }
 
@@ -457,7 +457,7 @@ onMounted(reload)
   flex-direction: column;
   gap: 8px;
   padding-top: 8px;
-  border-top: 1px solid var(--border-light, #f2f3f5);
+  border-top: 1px solid var(--border-light, #f1f7f5);
 }
 
 .block-head {
@@ -492,7 +492,7 @@ onMounted(reload)
 .step-body code {
   font-family: Consolas, monospace;
   font-size: 11px;
-  background: #f7f8fa;
+  background: #f6faf9;
   padding: 1px 4px;
   border-radius: 3px;
   word-break: break-all;
@@ -506,7 +506,7 @@ onMounted(reload)
   font-family: Consolas, monospace;
   font-size: 11px;
   line-height: 1.6;
-  background: #f7f8fa;
+  background: #f6faf9;
   border-radius: 6px;
   color: var(--text-main);
 }

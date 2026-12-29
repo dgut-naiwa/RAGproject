@@ -34,7 +34,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="宸甄 PrivRAG 企业私有知识库问答系统API",
+    title="企业私有文档库检索问答系统API",
     description="基于FastAPI+Langchain的企业私有知识库RAG问答系统后端API",
     lifespan=lifespan,
 )

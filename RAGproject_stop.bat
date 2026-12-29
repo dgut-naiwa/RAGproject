@@ -7,7 +7,7 @@ set "ENVFILE=docker\env\.env.dev"
 set "TIMEOUT=%SystemRoot%\System32\timeout.exe"
 
 echo ============================================================
-echo   PrivRAG 一键停止
+echo   企业私有文档库检索问答系统 一键停止
 echo ============================================================
 echo.
 

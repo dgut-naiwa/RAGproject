@@ -1,5 +1,5 @@
 # ======================================================================
-# 宸甄 PrivRAG — Docker Compose 编排文件
+# 企业私有文档库检索问答系统 — Docker Compose 编排文件
 # ======================================================================
 # 包含服务: nginx, frontend(Vue), backend(FastAPI), MySQL, Qdrant, Ollama
 #
@@ -20,7 +20,7 @@ services:
   # ======================== MySQL 关系型数据库 ========================
   mysql:
     image: mysql:8.4
-    container_name: privrag-mysql
+    container_name: docqa-mysql
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
@@ -39,12 +39,12 @@ services:
       retries: 5
       start_period: 30s
     networks:
-      - privrag-network
+      - docqa-network
 
   # ======================== Qdrant 向量数据库 ========================
   qdrant:
     image: qdrant/qdrant:v1.16
-    container_name: privrag-qdrant
+    container_name: docqa-qdrant
     restart: unless-stopped
     ports:
       - "${QDRANT_HOST_PORT:-16333}:6333"
@@ -53,19 +53,19 @@ services:
       - qdrant_data:/qdrant/storage
       - ./docker/middleware/qdrant_config.yaml:/qdrant/config/config.yaml:ro
     networks:
-      - privrag-network
+      - docqa-network
 
   # ======================== Ollama 本地模型服务（MODEL_MODE=local 时使用） ========================
   ollama:
     image: ollama/ollama:latest
-    container_name: privrag-ollama
+    container_name: docqa-ollama
     restart: unless-stopped
     ports:
       - "${OLLAMA_PORT:-21434}:11434"
     volumes:
       - ollama_data:/root/.ollama
     networks:
-      - privrag-network
+      - docqa-network
     healthcheck:
       test: ["CMD", "ollama", "list"]
       interval: 15s
@@ -78,7 +78,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: privrag-backend
+    container_name: docqa-backend
     restart: unless-stopped
     depends_on:
       mysql:
@@ -93,12 +93,12 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-DEBUG}
       MYSQL_HOST: ${MYSQL_HOST:-mysql}
       MYSQL_PORT: ${MYSQL_PORT:-3306}
-      MYSQL_USER: ${MYSQL_USER:-privrag}
+      MYSQL_USER: ${MYSQL_USER:-docqa}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-      MYSQL_DATABASE: ${MYSQL_DATABASE:-privrag}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-docqa}
       QDRANT_HOST: ${QDRANT_HOST:-qdrant}
       QDRANT_PORT: ${QDRANT_PORT:-6333}
-      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-privrag}
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-docqa}
       DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY}
       MODEL_MODE: ${MODEL_MODE:-remote}
       OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL}
@@ -133,7 +133,7 @@ services:
       # 评测报告（json 全量 + md 可读），跨评测跑批留存便于对比
       - eval_reports:/app/eval_reports
     networks:
-      - privrag-network
+      - docqa-network
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:18000/docs"]
       interval: 15s
@@ -146,7 +146,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: privrag-frontend
+    container_name: docqa-frontend
     restart: unless-stopped
     depends_on:
       backend:
@@ -154,7 +154,7 @@ services:
     ports:
       - "13000:80"
     networks:
-      - privrag-network
+      - docqa-network
     healthcheck:
       # 容器内 nginx 仅监听 IPv4，localhost 会解析为 IPv6 导致误判，显式用 127.0.0.1
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/"]
@@ -165,7 +165,7 @@ services:
   # ======================== Nginx 反向代理 ========================
   nginx:
     image: nginx:stable-alpine
-    container_name: privrag-nginx
+    container_name: docqa-nginx
     restart: unless-stopped
     depends_on:
       - frontend
@@ -177,7 +177,7 @@ services:
       - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./docker/nginx/conf.d:/etc/nginx/conf.d:ro
     networks:
-      - privrag-network
+      - docqa-network
     healthcheck:
       test: ["CMD", "nginx", "-t"]
       interval: 30s
@@ -187,22 +187,22 @@ services:
 # ======================== 数据卷 ========================
 volumes:
   mysql_data:
-    name: privrag_mysql_data
+    name: docqa_mysql_data
   qdrant_data:
-    name: privrag_qdrant_data
+    name: docqa_qdrant_data
   ollama_data:
-    name: privrag_ollama_data
+    name: docqa_ollama_data
   chat_history:
-    name: privrag_chat_history
+    name: docqa_chat_history
   rag_config:
-    name: privrag_rag_config
+    name: docqa_rag_config
   logs:
-    name: privrag_logs
+    name: docqa_logs
   eval_reports:
-    name: privrag_eval_reports
+    name: docqa_eval_reports
 
 # ======================== 网络 ========================
 networks:
-  privrag-network:
-    name: privrag-network
+  docqa-network:
+    name: docqa-network
     driver: bridge

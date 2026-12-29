@@ -3,7 +3,7 @@
     <!-- 左侧：品牌展示区 -->
     <div class="login-left">
       <div class="brand-block">
-        <img class="brand-logo" :src="horizontalLogo" alt="宸甄 PrivRAG" />
+        <BrandLogo theme="dark" size="lg" subtitle />
         <p class="brand-slogan">企业私有RAG知识库 · 文档本地安全可控</p>
       </div>
     </div>
@@ -62,7 +62,7 @@
     </div>
 
     <!-- 底部版权 -->
-    <footer class="login-footer">宸甄 PrivRAG ©2026 企业私有文档平台</footer>
+    <footer class="login-footer">企业私有文档库检索问答系统 ©2026 企业私有文档平台</footer>
   </div>
 </template>
 
@@ -71,7 +71,7 @@ import { ref, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { User, Lock } from '@element-plus/icons-vue'
-import horizontalLogo from '../assets/images/宸甄 PrivRAG 企业私有知识库问答系统logo.png'
+import BrandLogo from '../components/BrandLogo.vue'
 import { login } from '../api/auth'
 import { setLoginState } from '../utils/auth'
 
@@ -131,11 +131,11 @@ async function handleLogin() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--brand-gradient-soft-deep);
+  background: linear-gradient(155deg, #0F3D3E 0%, #134E4A 52%, #0F625D 100%);
   overflow: hidden;
 }
 
-/* 低调的科技感光晕装饰（低饱和蓝紫，不抢眼） */
+/* 低调的薄荷青光晕装饰（低饱和，不抢眼） */
 .login-left::before,
 .login-left::after {
   content: '';
@@ -151,7 +151,7 @@ async function handleLogin() {
   height: 420px;
   top: -120px;
   left: -100px;
-  background: radial-gradient(circle, rgba(90, 108, 224, 0.28), transparent 70%);
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.34), transparent 70%);
 }
 
 .login-left::after {
@@ -159,7 +159,7 @@ async function handleLogin() {
   height: 480px;
   bottom: -160px;
   right: -120px;
-  background: radial-gradient(circle, rgba(124, 96, 220, 0.26), transparent 70%);
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.24), transparent 70%);
 }
 
 .brand-block {
@@ -171,20 +171,14 @@ async function handleLogin() {
   padding: 0 40px;
 }
 
-.brand-logo {
-  height: 104px;
-  width: auto;
-  object-fit: contain;
-}
-
 .brand-slogan {
-  margin-top: 28px;
+  margin-top: 26px;
   font-size: 15px;
-  color: #86909c;
-  letter-spacing: 1px;
+  color: rgba(204, 251, 241, 0.82);
+  letter-spacing: 2px;
 }
 
-/* ------- 右侧登录卡片区（背景保持蓝紫渐变不变） ------- */
+/* ------- 右侧登录卡片区 ------- */
 .login-right {
   flex: 1;
   display: flex;
@@ -218,7 +212,7 @@ async function handleLogin() {
 }
 
 .login-options :deep(.el-checkbox__label) {
-  color: #86909c;
+  color: #5f7371;
 }
 
 .submit-btn {
@@ -244,6 +238,6 @@ async function handleLogin() {
   right: 0;
   text-align: center;
   font-size: 12px;
-  color: #a6acbe;
+  color: #6b8582;
 }
 </style>

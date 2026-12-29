@@ -79,7 +79,7 @@
             :percentage="Math.round(item.hitRate * 100)"
             :stroke-width="6"
             :show-text="false"
-            :color="item.enabled ? '#2B4FE0' : '#C9CDD4'"
+            :color="item.enabled ? '#14B8A6' : '#B7C7C4'"
           />
           <div class="cache-meta">
             命中 {{ item.hits }} · 未命中 {{ item.misses }}<br />
@@ -128,13 +128,12 @@ let pieChart = null
 let barChart = null
 let ringChart = null
 
-// 项目蓝紫渐变配色（蓝色为主、低饱和，统一不花哨）
-// 文件类型分类配色：色相拉开（蓝/青/琥珀/红/紫/灰蓝），
-// 保证相邻扇区一眼能分开；首色仍是品牌蓝，整体不跳脱。
-// 原先是一组蓝紫色阶，5 个类型挤在同一色相里几乎看不出区别。
-const CATEGORY_PALETTE = ['#2B4FE0', '#12A594', '#F2A93B', '#E5484D', '#8E4EC6', '#4C6B8A']
-const SUCCESS_BLUE = '#4A52DF'
-const FAILED_GRAY = '#E5E6EB'
+// 项目深墨绿 + 薄荷青配色（深青为主、薄荷青点缀，专业稳重）
+// 文件类型分类配色：色相拉开（墨绿/薄荷/琥珀/红/紫/灰蓝），
+// 保证相邻扇区一眼能分开；首色仍是品牌墨绿，整体不跳脱。
+const CATEGORY_PALETTE = ['#0F766E', '#2DD4BF', '#F2A93B', '#E5484D', '#7C6AA8', '#4C6B8A']
+const SUCCESS_TEAL = '#14B8A6'
+const FAILED_GRAY = '#E3ECEA'
 
 onMounted(async () => {
   let data
@@ -185,7 +184,7 @@ function initPie(list) {
     legend: {
       bottom: 0,
       icon: 'circle',
-      textStyle: { color: '#86909C', fontSize: 12 },
+      textStyle: { color: '#5F7371', fontSize: 12 },
     },
     color: CATEGORY_PALETTE,
     series: [
@@ -196,8 +195,8 @@ function initPie(list) {
         center: ['50%', '48%'],
         avoidLabelOverlap: true,
         itemStyle: { borderColor: '#FFFFFF', borderWidth: 2 },
-        label: { color: '#4E5969', fontSize: 12 },
-        labelLine: { lineStyle: { color: '#C9CDD4' } },
+        label: { color: '#334846', fontSize: 12 },
+        labelLine: { lineStyle: { color: '#B7C7C4' } },
         data: list.map((item) => ({
           name: item.type.toUpperCase(),
           value: item.count,
@@ -234,18 +233,18 @@ function initBar(list) {
     xAxis: {
       type: 'category',
       data: series.map((item) => item.date.slice(5)), // MM-DD
-      axisLine: { lineStyle: { color: '#E5E6EB' } },
+      axisLine: { lineStyle: { color: '#E3ECEA' } },
       axisTick: { show: false },
       // 30 个日期按每 5 天显示一个，避免标签挤在一起
-      axisLabel: { color: '#86909C', fontSize: 11, margin: 10, interval: 4 },
+      axisLabel: { color: '#5F7371', fontSize: 11, margin: 10, interval: 4 },
     },
     yAxis: {
       type: 'value',
       minInterval: 1,
       axisLine: { show: false },
       axisTick: { show: false },
-      axisLabel: { color: '#86909C', fontSize: 11 },
-      splitLine: { lineStyle: { color: '#F2F3F5' } },
+      axisLabel: { color: '#5F7371', fontSize: 11 },
+      splitLine: { lineStyle: { color: '#F1F7F5' } },
     },
     series: [
       {
@@ -254,8 +253,8 @@ function initBar(list) {
         barMaxWidth: 20,
         itemStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: '#6249D4' },
-            { offset: 1, color: '#2B4FE0' },
+            { offset: 0, color: '#2DD4BF' },
+            { offset: 1, color: '#0F766E' },
           ]),
           borderRadius: [3, 3, 0, 0],
         },
@@ -273,9 +272,9 @@ function initRing({ success, failed }) {
     legend: {
       bottom: 0,
       icon: 'circle',
-      textStyle: { color: '#86909C', fontSize: 12 },
+      textStyle: { color: '#5F7371', fontSize: 12 },
     },
-    color: [SUCCESS_BLUE, FAILED_GRAY],
+    color: [SUCCESS_TEAL, FAILED_GRAY],
     series: [
       {
         name: '向量化占比',
@@ -284,8 +283,8 @@ function initRing({ success, failed }) {
         center: ['50%', '48%'],
         avoidLabelOverlap: true,
         itemStyle: { borderColor: '#FFFFFF', borderWidth: 2 },
-        label: { color: '#4E5969', fontSize: 12 },
-        labelLine: { lineStyle: { color: '#C9CDD4' } },
+        label: { color: '#334846', fontSize: 12 },
+        labelLine: { lineStyle: { color: '#B7C7C4' } },
         data: [
           { name: '向量化成功', value: success },
           { name: '向量化失败', value: failed },
@@ -442,7 +441,7 @@ function initRing({ success, failed }) {
   flex-direction: column;
   gap: 8px;
   padding: 14px 16px;
-  background-color: var(--bg-page, #f7f8fa);
+  background-color: var(--bg-page, #f6faf9);
   border-radius: 6px;
 }
 
