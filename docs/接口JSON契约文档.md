@@ -1001,8 +1001,8 @@
     {"id": "2026-12-24/20261224_151124_P4/20261224_151124_P4",
      "tag": "P4", "preset": "hybrid", "mode": "retrieval",
      "finished_at": "2026-12-24T15:11:24", "num_questions": 260,
-     "hitRateDoc": 0.8115, "hitRatePassage": 0.7846, "recallContent": 0.7881,
-     "mrrDoc": 0.9, "faithfulness": null, "relevancy": null, "datasetMd5": "..."}
+     "hitRateDoc": 0.8038, "hitRatePassage": 0.7769, "recallContent": 0.7791,
+     "mrrDoc": 0.5726, "faithfulness": null, "relevancy": null, "datasetMd5": "..."}
   ],
   "root": "<报告目录绝对路径>"
 }

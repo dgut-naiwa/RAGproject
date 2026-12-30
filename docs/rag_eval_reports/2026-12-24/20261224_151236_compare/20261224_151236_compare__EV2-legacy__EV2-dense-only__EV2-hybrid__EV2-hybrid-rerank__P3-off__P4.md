@@ -8,21 +8,21 @@
 | 指标 | EV2-legacy | EV2-dense-only | EV2-hybrid | EV2-hybrid-rerank | P3-off | P4 |
 |---|---|---|---|---|---|---|
 | 题目数 | 260 | 260 | 260 | 260 | 260 | 260 |
-| 文档级 HitRate@K | 0.6000 | 0.6923 | 0.7462 | 0.8115 | 0.8115 | 0.8115 |
-| 片段级 HitRate@K | 0.4615 | 0.5115 | 0.6231 | 0.7846 | 0.7846 | 0.7846 |
-| 文档级 MRR | 0.4949 | 0.5152 | 0.5389 | 0.5873 | 0.5813 | 0.5813 |
-| 片段级 MRR | 0.3551 | 0.3662 | 0.4512 | 0.5675 | 0.5615 | 0.5615 |
-| 文档级 Precision@K | 0.3218 | 0.2900 | 0.2646 | 0.3092 | 0.3092 | 0.3092 |
-| 片段级 Precision@K | 0.1590 | 0.1054 | 0.1308 | 0.1623 | 0.1623 | 0.1623 |
-| 内容召回率（重叠率均值） | 0.4847 | 0.5441 | 0.6441 | 0.7881 | 0.7881 | 0.7881 |
+| 文档级 HitRate@K | 0.5769 | 0.6885 | 0.7462 | 0.8038 | 0.8038 | 0.8038 |
+| 片段级 HitRate@K | 0.4269 | 0.5000 | 0.6269 | 0.7769 | 0.7769 | 0.7769 |
+| 文档级 MRR | 0.4679 | 0.4937 | 0.5358 | 0.5724 | 0.5724 | 0.5726 |
+| 片段级 MRR | 0.3224 | 0.3396 | 0.4492 | 0.5585 | 0.5585 | 0.5587 |
+| 文档级 Precision@K | 0.3192 | 0.2869 | 0.2746 | 0.3092 | 0.3092 | 0.3092 |
+| 片段级 Precision@K | 0.1436 | 0.1023 | 0.1300 | 0.1585 | 0.1585 | 0.1585 |
+| 内容召回率（重叠率均值） | 0.4543 | 0.5341 | 0.6477 | 0.7791 | 0.7791 | 0.7791 |
 
 ## 各版本评测条件
 
 | 版本 | 评测时间 | 模式 | 题数 | K | 聊天模型 | 嵌入模型 | chunk | 评测集MD5 |
 |---|---|---|---|---|---|---|---|---|
-| EV2-legacy | 2026-12-23T16:59:59 | retrieval | 260 | 3 | qwen-plus | text-embedding-v4 | 500/50 | 9b68db07 |
-| EV2-dense-only | 2026-12-23T17:04:37 | retrieval | 260 | 5 | qwen-plus | text-embedding-v4 | 500/50 | 9b68db07 |
-| EV2-hybrid | 2026-12-23T17:09:27 | retrieval | 260 | 5 | qwen-plus | text-embedding-v4 | 500/50 | 9b68db07 |
-| EV2-hybrid-rerank | 2026-12-23T17:38:50 | retrieval | 260 | 5 | qwen-plus | text-embedding-v4 | 500/50 | 9b68db07 |
-| P3-off | 2026-12-24T09:04:18 | retrieval | 260 | 5 | qwen-plus | text-embedding-v4 | 500/50 | 9b68db07 |
-| P4 | 2026-12-24T15:11:24 | retrieval | 260 | 5 | deepseek-flash | text-embedding-v4 | 500/50 | 9b68db07 |
+| EV2-legacy | 2026-12-23T16:59:59 | retrieval | 260 | 3 | deepseek-flash | text-embedding-v4 | 500/50 | a6236d6e |
+| EV2-dense-only | 2026-12-23T17:04:37 | retrieval | 260 | 5 | deepseek-flash | text-embedding-v4 | 500/50 | a6236d6e |
+| EV2-hybrid | 2026-12-23T17:09:27 | retrieval | 260 | 5 | deepseek-flash | text-embedding-v4 | 500/50 | a6236d6e |
+| EV2-hybrid-rerank | 2026-12-23T17:38:50 | retrieval | 260 | 5 | deepseek-flash | text-embedding-v4 | 500/50 | a6236d6e |
+| P3-off | 2026-12-24T09:04:18 | retrieval | 260 | 5 | deepseek-flash | text-embedding-v4 | 500/50 | a6236d6e |
+| P4 | 2026-12-24T15:11:24 | retrieval | 260 | 5 | deepseek-flash | text-embedding-v4 | 500/50 | a6236d6e |
